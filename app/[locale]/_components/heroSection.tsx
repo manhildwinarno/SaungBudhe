@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { useLenis } from "lenis/react";
 import MotionWrapper from "@/components/provider/motionWrapper";
+import { useTranslations } from "next-intl";
 
 export default function HeroSection() {
   const lenis = useLenis();
@@ -17,6 +18,8 @@ export default function HeroSection() {
     }
     window.history.pushState(null, "", "#menu");
   };
+
+  const t = useTranslations("hero");
 
   return (
     <section
@@ -50,13 +53,14 @@ export default function HeroSection() {
         >
           <div className="flex flex-col gap-3 md:max-w-2xl lg:max-w-xl">
             <h1 className="text-[40px] font-extrabold text-red-950 dark:text-white leading-tight">
-              Sensasi Mie Hotplate yang{" "}
-              <span className="text-orange-600">Panasnya Pantang Padam!</span>
+              {t.rich("title", {
+                highlight: (chunks) => (
+                  <span className="text-orange-600">{chunks}</span>
+                ),
+              })}
             </h1>
             <p className="text-lg lg:text-xl font-medium text-red-900 dark:text-white md:pr-16 lg:pr-20">
-              Nikmati gurihnya kuah tipis rahasia Mie Gachoor Mak'e. Disajikan
-              mendidih di atas hotplate, nikmat dan hangat dari suapan pertama
-              hingga terakhir.
+              {t("subtitle")}
             </p>
           </div>
           <a href="#menu" onClick={handleScroll}>
@@ -65,7 +69,7 @@ export default function HeroSection() {
                 "bg-red-950 dark:bg-orange-600 p-5 w-full sm:w-36 md:w-56 lg:w-64 rounded-2xl font-medium lg:text-lg hover:bg-red-900 dark:hover:bg-orange-700 text-white"
               }
             >
-              View All Menu
+              {t("cta_button")}
             </Button>
           </a>
         </MotionWrapper>
