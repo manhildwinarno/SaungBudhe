@@ -19,7 +19,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"],
+      "@/sanity/*": ["./sanity/*"],
+      "@/sanity.config": ["./sanity.config.ts"]
     }
   },
   "include": [
