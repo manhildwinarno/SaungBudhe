@@ -7,11 +7,11 @@ export const EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.3!2d106.82!3d-6.38!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjInNDguMCJTIDEwNsKwNDknMTIuMCJF!5e0!3m2!1sen!2sid!4v1234567890";
 
 export const headerData = [
-  { title: "Home", href: "/" },
-  { title: "Menu", href: "/menu" },
-  { title: "About", href: "/#about" },
-  { title: "Contact Us", href: "/#contact" },
-];
+  { key: "home", href: "/" },
+  { key: "menu", href: "/menu" },
+  { key: "about", href: "/#about" },
+  { key: "contact", href: "/#contact" },
+] as const;
 
 export const menuType = [
   { title: "All", value: "all" },

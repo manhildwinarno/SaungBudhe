@@ -5,22 +5,23 @@ import { Squash as Hamburger } from "hamburger-react";
 import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
 import NavLink from "@/components/ui/navLink";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { headerData } from "@/lib/data";
 import { Button } from "../ui/button";
 import { AnimatePresence } from "framer-motion";
 import { motion } from "framer-motion";
 import { ShoppingCart } from "lucide-react";
 import ThemeToggle from "@/components/ui/themeToggle";
+import LanguageSwitcher from "../ui/languageSwitcher";
+import { useTranslations } from "next-intl";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const lenis = useLenis();
   const pathname = usePathname();
   const router = useRouter();
-
-  if (pathname.startsWith("/studio")) return null;
+  const t = useTranslations("navigation");
 
   const handleScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -60,6 +61,8 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
+  if (pathname.startsWith("/studio")) return null;
+
   return (
     <>
       <nav className="sticky top-0 z-10 w-full p-3 bg-orange-100 dark:bg-red-950">
@@ -80,9 +83,9 @@ export default function Navbar() {
 
                 return (
                   <NavLink
-                    key={link?.title}
+                    key={link?.key}
                     href={link?.href}
-                    title={link?.title}
+                    title={t(`links.${link.key}`)}
                     onHashClick={handleScroll}
                     className={`border-b-2 transition-colors duration-300 ${isActive ? "border-orange-600 text-orange-600" : "border-transparent text-red-900/75 dark:text-white hover:text-orange-600 dark:hover:text-orange-600 hover:border-orange-600/70"}`}
                   />
@@ -90,10 +93,11 @@ export default function Navbar() {
               })}
             </div>
             <div className="flex justify-center items-center gap-2 sm:gap-4">
+              <LanguageSwitcher />
               <ThemeToggle />
               <Button className="hidden lg:flex gap-4 bg-red-950 dark:bg-orange-600 text-xs text-white font-semibold p-5">
                 <ShoppingCart />
-                <Link href="/menu">Order Now!</Link>
+                <Link href="/menu">{t("cta_button")}</Link>
               </Button>
 
               <button
@@ -120,10 +124,10 @@ export default function Navbar() {
 
               return (
                 <NavLink
-                  key={link?.title}
+                  key={link?.key}
                   href={link?.href}
                   className={`mx-auto text-2xl py-6 px-8 w-full text-center font-semibold ${isActive ? "text-orange-600" : "text-red-950 dark:text-white"}`}
-                  title={link?.title}
+                  title={link?.key}
                   onHashClick={handleScroll}
                   onNavigate={handleNavigate}
                 />

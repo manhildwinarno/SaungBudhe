@@ -5,12 +5,15 @@ import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
 import { useLenis } from "lenis/react";
 import { headerData } from "@/lib/data";
 import NavLink from "@/components/ui/navLink";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
   const lenis = useLenis();
   const pathname = usePathname();
   const router = useRouter();
+
+  const t = useTranslations("navigation");
 
   if (pathname.startsWith("/studio")) return null;
 
@@ -51,9 +54,9 @@ export default function Footer() {
         <p>PAGE</p>
         {headerData?.map((link) => (
           <NavLink
-            key={link?.title}
+            key={link?.key}
             href={link?.href}
-            title={link?.title}
+            title={link?.key}
             className="text-red-900/80 dark:text-gray-300"
             onHashClick={handleScroll}
           />
