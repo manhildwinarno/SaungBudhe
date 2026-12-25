@@ -3,16 +3,17 @@ import { Link } from "@/i18n/navigation";
 import OtherMenusCard from "./_components/otherMenus";
 import MenuDetailsCard from "./_components/menuDetailsCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 export default async function MenuDetails({
   params,
 }: {
   params: Promise<{ menuId: string }>;
 }) {
+  const locale = await getLocale();
   const menuId = (await params).menuId;
-  const item = await getMenuById(menuId);
-  const allMenus = await getAllMenus();
+  const item = await getMenuById(menuId, locale);
+  const allMenus = await getAllMenus(locale);
 
   const t = await getTranslations("menu_detail");
 

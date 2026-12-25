@@ -8,21 +8,22 @@ import MenusTabBar from "./menusTabBar";
 import MenuSearchBar from "./menuSearchBar";
 import MenuCard from "@/components/ui/menuCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function MenuDetailSection() {
   const [menus, setMenus] = useState<MenuItemsType[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const locale = useLocale();
   const t = useTranslations("menu_detail");
 
   useEffect(() => {
-    getAllMenus()
+    getAllMenus(locale)
       .then((data) => {
         setMenus(data);
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [locale]);
 
   const [selectedTab, setSelectedTab] = useState<string>(
     menuType[0]?.title || "",

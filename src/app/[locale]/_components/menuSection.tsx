@@ -9,11 +9,12 @@ import MenuCard from "@/components/ui/menuCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
 import { MenuItemsType } from "@/lib/menuItems";
 import { getAllMenus } from "@/lib/api";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 export default async function MenuSection() {
   const t = await getTranslations("menu_section");
-  const menus = await getAllMenus();
+  const locale = await getLocale();
+  const menus = await getAllMenus(locale);
 
   return (
     <section

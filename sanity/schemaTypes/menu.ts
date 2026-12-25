@@ -39,6 +39,11 @@ export const menu = defineType({
       type: "text",
     }),
     defineField({
+      name: "deskripsi_en",
+      title: "Deskripsi (English)",
+      type: "text",
+    }),
+    defineField({
       name: "kategori",
       title: "Kategori",
       type: "string",

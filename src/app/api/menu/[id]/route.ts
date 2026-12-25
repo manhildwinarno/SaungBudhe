@@ -4,6 +4,8 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const { searchParams } = new URL(request.url);
+  const locale = searchParams.get("locale") === "en" ? "en" : "id";
   const { id } = await params;
   const item = await client.fetch(
     `
@@ -13,11 +15,13 @@ export async function GET(
         "slug": slug.current,
         "price": harga,
         "image": foto.asset->url,
-        "description": deskripsi,
+        "description": select(
+          $locale == "en" && defined(deskripsi_en) && deskripsi_en != "" => deskripsi_en, deskripsi
+        ),
         "category": kategori,
     }
   `,
-    { id },
+    { id, locale },
   );
   if (!item) return new Response(null, { status: 404 });
   return Response.json(item);

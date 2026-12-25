@@ -2,14 +2,18 @@ import { contactFormType } from "./schemas/contactSchema";
 
 const BASE_URL = "http://localhost:3000";
 
-export async function getAllMenus() {
-  const res = await fetch(`${BASE_URL}/api/menu`);
+export async function getAllMenus(locale: string = "id") {
+  const res = await fetch(
+    `${BASE_URL}/api/menu?locale=${encodeURIComponent(locale)}`,
+  );
   if (!res.ok) throw new Error("Failed to fetch menus");
   return res.json();
 }
 
-export async function getMenuById(id: string) {
-  const res = await fetch(`${BASE_URL}/api/menu/${id}`);
+export async function getMenuById(id: string, locale: string = "id") {
+  const res = await fetch(
+    `${BASE_URL}/api/menu/${id}?locale=${encodeURIComponent(locale)}`,
+  );
   if (!res.ok) throw new Error("Failed to fetch specific menus");
   return res.json();
 }
