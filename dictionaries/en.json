@@ -73,5 +73,23 @@
     "connect_message": "Follow us for a peek into our daily life and the latest deals!",
     "open_hours": "Hours",
     "copyright": "Designed by Manhillih"
+  },
+  "menu_detail": {
+    "loading": "Getting your menu ready...",
+    "title": "What sounds good today?",
+    "not_found": "This menu isn't available yet..."
+  },
+  "menu_search_bar": {
+    "input_placeholder": "Find your next favorite...",
+    "aria_label": "Search the menu"
+  },
+  "menu_tabs": {
+    "all": "All",
+    "mie_gachoor": "Mie Gachoor",
+    "ayam": "Chicken",
+    "sop": "Soup",
+    "jepang": "Japanese",
+    "snack": "Snacks",
+    "minuman": "Drinks"
   }
 }

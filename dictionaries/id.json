@@ -73,5 +73,23 @@
     "connect_message": "Ikuti keseharian dan promo kami!",
     "open_hours": "Jam Buka",
     "copyright": "Didesain oleh Manhillih"
+  },
+  "menu_detail": {
+    "loading": "Menyiapkan Menu...",
+    "title": "Mau pesan apa hari ini?",
+    "not_found": "Waduh, Menu belum siap nih..."
+  },
+  "menu_search_bar": {
+    "input_placeholder": "Sedang mencari menu favoritmu",
+    "aria_label": "Cari menu"
+  },
+  "menu_tabs": {
+    "all": "Semua",
+    "mie_gachoor": "Mie Gachoor",
+    "ayam": "Ayam",
+    "sop": "Sop",
+    "jepang": "Jepang",
+    "snack": "Camilan",
+    "minuman": "Minuman"
   }
 }

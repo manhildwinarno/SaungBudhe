@@ -8,16 +8,20 @@ import MenusTabBar from "./menusTabBar";
 import MenuSearchBar from "./menuSearchBar";
 import MenuCard from "@/components/ui/menuCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
+import { useTranslations } from "next-intl";
 
 export default function MenuDetailSection() {
   const [menus, setMenus] = useState<MenuItemsType[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const t = useTranslations("menu_detail");
+
   useEffect(() => {
-    getAllMenus().then((data) => {
-      setMenus(data);
-    });
-    setLoading(false);
+    getAllMenus()
+      .then((data) => {
+        setMenus(data);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -37,9 +41,7 @@ export default function MenuDetailSection() {
 
   if (loading)
     return (
-      <p className="text-red-950 dark:text-white text-center">
-        Loading Menus...
-      </p>
+      <p className="text-red-950 dark:text-white text-center">{t("loading")}</p>
     );
 
   return (
@@ -47,7 +49,7 @@ export default function MenuDetailSection() {
       <section className="bg-orange-300/50 dark:bg-red-900 overflow-hidden">
         <div className="flex-row justify-center min-h-200 mt-8 p-8 md:p-16">
           <h1 className="text-red-950 dark:text-white text-2xl md:text-4xl font-bold text-center">
-            Mau pesan apa hari ini?
+            {t("title")}
           </h1>
           <div className="flex justify-center p-6">
             <MenuSearchBar
@@ -67,7 +69,7 @@ export default function MenuDetailSection() {
           >
             {filteredMenus.length === 0 ? (
               <h1 className="text-4xl text-red-950 dark:text-white text-center font-bold">
-                Menu Not Found
+                {t("not_found")}
               </h1>
             ) : (
               filteredMenus.map((item: MenuItemsType) => (
