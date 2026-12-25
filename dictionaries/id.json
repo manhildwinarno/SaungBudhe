@@ -98,5 +98,12 @@
     "jepang": "Jepang",
     "snack": "Camilan",
     "minuman": "Minuman"
+  },
+  "error": {
+    "title": "Waduh, ada masalah nih di dapur kami!",
+    "error_console": "Terjadi error di aplikasi:",
+    "error_message": "Terjadi kesalahan yang tidak diketahui",
+    "cta_try_button": "Coba lagi deh",
+    "cta_back_button": "Kembali ke Beranda"
   }
 }

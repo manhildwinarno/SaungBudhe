@@ -8,13 +8,13 @@ import {
 import MenuCard from "@/components/ui/menuCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
 import { MenuItemsType } from "@/lib/menuItems";
-import { getAllMenus } from "@/lib/api";
 import { getLocale, getTranslations } from "next-intl/server";
+import { queryAllMenus } from "@/lib/queries";
 
 export default async function MenuSection() {
   const t = await getTranslations("menu_section");
   const locale = await getLocale();
-  const menus = await getAllMenus(locale);
+  const menus = await queryAllMenus(locale);
 
   return (
     <section

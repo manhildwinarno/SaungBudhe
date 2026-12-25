@@ -98,5 +98,12 @@
     "jepang": "Japanese",
     "snack": "Snacks",
     "minuman": "Drinks"
+  },
+  "error": {
+    "title": "Uh-oh, something went wrong in our kitchen!",
+    "error_console": "Something went wrong in the app:",
+    "error_message": "Something unexpected happened.",
+    "cta_try_button": "Give It Another Try",
+    "cta_back_button": "Back to Home"
   }
 }

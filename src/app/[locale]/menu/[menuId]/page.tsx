@@ -1,9 +1,9 @@
-import { getAllMenus, getMenuById } from "@/lib/api";
 import { Link } from "@/i18n/navigation";
 import OtherMenusCard from "./_components/otherMenus";
 import MenuDetailsCard from "./_components/menuDetailsCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
 import { getLocale, getTranslations } from "next-intl/server";
+import { queryAllMenus, queryMenuById } from "@/lib/queries";
 
 export default async function MenuDetails({
   params,
@@ -12,8 +12,8 @@ export default async function MenuDetails({
 }) {
   const locale = await getLocale();
   const menuId = (await params).menuId;
-  const item = await getMenuById(menuId, locale);
-  const allMenus = await getAllMenus(locale);
+  const item = await queryMenuById(menuId, locale);
+  const allMenus = await queryAllMenus(locale);
 
   const t = await getTranslations("menu_detail");
 
