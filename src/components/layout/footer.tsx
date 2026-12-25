@@ -13,7 +13,9 @@ export default function Footer() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const t = useTranslations("navigation");
+  const tNav = useTranslations("navigation");
+  const tContact = useTranslations("contact");
+  const tFooter = useTranslations("footer");
 
   if (pathname.startsWith("/studio")) return null;
 
@@ -44,43 +46,46 @@ export default function Footer() {
           height={80}
         />
         <p>
-          Sensasi Mie Hotplate yang{" "}
-          <span className="text-orange-700 dark:text-orange-600">
-            Panasnya Pantang Padam!
-          </span>
+          {tFooter.rich("title", {
+            highlight: (chunks) => (
+              <span className="text-orange-700 dark:text-orange-600">
+                {chunks}
+              </span>
+            ),
+          })}
         </p>
       </div>
       <div className="hidden lg:flex flex-col justify-center lg:self-start gap-3">
-        <p>PAGE</p>
+        <p>{tFooter("page")}</p>
         {headerData?.map((link) => (
           <NavLink
-            key={link?.key}
+            key={tNav(`links.${link.key}`)}
             href={link?.href}
-            title={link?.key}
+            title={tNav(`links.${link.key}`)}
             className="text-red-900/80 dark:text-gray-300"
             onHashClick={handleScroll}
           />
         ))}
       </div>
       <div className="flex flex-col justify-center items-center lg:items-start lg:self-start gap-2">
-        <p>Connect with us!</p>
+        <p>{tFooter("connect_title")}</p>
         <p>+628128121</p>
         <div className="flex items-center mt-1 mb-1 justify-between w-full lg:max-w-39">
           <FaInstagram className="text-2xl" />
           <FaTiktok className="text-2xl" />
           <FaWhatsapp className="text-2xl" />
         </div>
-        <p>Ikuti keseharian dan promo kami!</p>
+        <p>{tFooter("connect_message")}</p>
       </div>
       <div className="flex flex-col justify-center items-center lg:self-start lg:text-right gap-2">
         <div className="hidden lg:flex flex-col justify-center self-end gap-2">
-          <p>OpenHours</p>
-          <p>Senin-Kamis, Sabtu-Ahad</p>
-          <p>09:00-23:00 WIB</p>
-          <p>Tutup Hari Jum'at</p>
+          <p>{tFooter("open_hours")}</p>
+          <p>{tContact("hours.days")}</p>
+          <p>{tContact("hours.time")}</p>
+          <p>{tContact("hours.closed")}</p>
         </div>
         <p className="block text-red-900/80 dark:text-gray-300 text-center lg:text-right">
-          &copy; 2026 Mie Gachoor Saung Budhe. Didesain oleh Manhillih
+          &copy; 2026 Mie Gachoor Saung Budhe. {tFooter("copyright")}
         </p>
       </div>
     </footer>

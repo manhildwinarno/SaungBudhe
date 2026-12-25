@@ -47,5 +47,31 @@
         "extreme": "Sangat Pedas!!"
       }
     }
+  },
+  "contact": {
+    "map_title": "Lokasi Mie Hotplate Gachor Mak'e",
+    "visit": "Mampir ke Teras Mak'e",
+    "maps": "Buka di Google Maps",
+    "hours": {
+      "days": "Senin - Kamis, Sabtu - Ahad",
+      "time": "09:00 - 23:00 WIB",
+      "closed": "Tutup Hari Jum'at"
+    }
+  },
+  "form": {
+    "title": "Ingin lebih dekat dengan kami?",
+    "textarea": "apa yang ingin kamu sampaikan?",
+    "send_message": "Kirim Pesan",
+    "sending_message": "Mengirim",
+    "success": "Pesan terkirim. Terimakasih!",
+    "error": "Pesan gagal terkirim, coba lagi ya..."
+  },
+  "footer": {
+    "page": "Halaman",
+    "title": "Sensasi Mie Hotplate <highlight>yang Panasnya Pantang Padam!</highlight>",
+    "connect_title": "Kenal lebih dekat dengan kami!",
+    "connect_message": "Ikuti keseharian dan promo kami!",
+    "open_hours": "Jam Buka",
+    "copyright": "Didesain oleh Manhillih"
   }
 }

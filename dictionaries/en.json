@@ -47,5 +47,31 @@
         "extreme": "Extra Hot!!"
       }
     }
+  },
+  "contact": {
+    "map_title": "Find Mie Hotplate Gachor Mak'e",
+    "visit": "Come Visit Mak'e's Patio",
+    "maps": "Open in Google Maps",
+    "hours": {
+      "days": "Monday - Thursday, Saturday - Sunday",
+      "time": "9:00 AM - 11:00 PM WIB",
+      "closed": "Closed on Fridays"
+    }
+  },
+  "form": {
+    "title": "Want to Get in Touch?",
+    "textarea": "Tell us what's on your mind...",
+    "send_message": "Send Message",
+    "sending_message": "Sending...",
+    "success": "Message sent. Thank you!",
+    "error": "Couldn't send your message. Please try again."
+  },
+  "footer": {
+    "page": "Pages",
+    "title": "The sensation of hotplate noodles that <highlight>never go out of heat!</highlight>",
+    "connect_title": "Stay in the Loop!",
+    "connect_message": "Follow us for a peek into our daily life and the latest deals!",
+    "open_hours": "Hours",
+    "copyright": "Designed by Manhillih"
   }
 }

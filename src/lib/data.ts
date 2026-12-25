@@ -53,14 +53,10 @@ export const contactInfo = [
   },
   {
     icon: Clock,
-    lines: [
-      "Senin - Kamis, Sabtu - Ahad",
-      "09:00 - 23:00 WIB",
-      "Tutup Hari Jum'at",
-    ],
+    lineKeys: ["days", "time", "closed"],
   },
   {
     icon: Phone,
     lines: ["+6281319814263"],
   },
-];
+] as const;
