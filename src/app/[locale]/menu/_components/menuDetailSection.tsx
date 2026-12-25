@@ -45,7 +45,7 @@ export default function MenuDetailSection() {
     return (
       <section className="bg-orange-300/50 dark:bg-red-900 overflow-hidden">
         <div className="flex-row justify-center min-h-200 mt-8 p-8 md:p-16">
-          <p className="text-red-950 dark:text-white text-center">
+          <p className="text-red-950 dark:text-white text-center text-4xl font-bold">
             {t("loading")}
           </p>
           <div className="flex flex-col md:grid md:grid-cols-3 gap-4 md:gap-8 w-full mt-12">

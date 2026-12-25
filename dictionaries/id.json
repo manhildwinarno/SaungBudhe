@@ -87,7 +87,7 @@
     "aria_spice_order": "Tingkat Kepedasan level"
   },
   "menu_search_bar": {
-    "input_placeholder": "Sedang mencari menu favoritmu",
+    "input_placeholder": "Cari menu favoritmu...",
     "aria_label": "Cari menu"
   },
   "menu_tabs": {
