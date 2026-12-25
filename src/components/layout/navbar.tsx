@@ -32,15 +32,24 @@ export default function Navbar() {
     setIsOpen(false);
 
     if (pathname === "/") {
-      if (lenis) {
+      if (target === "#home") {
+        lenis?.scrollTo(0);
+        window.history.pushState(null, "", "/");
+        return;
+      } else if (lenis) {
         lenis.scrollTo(target);
       } else {
         document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
       }
       window.history.pushState(null, "", target);
     } else {
-      sessionStorage.setItem("scrollTarget", target);
-      router.push("/", { scroll: false });
+      if (target === "#home") {
+        router.push("/");
+        return;
+      } else {
+        sessionStorage.setItem("scrollTarget", target);
+        router.push("/", { scroll: false });
+      }
     }
   };
 
@@ -53,10 +62,6 @@ export default function Navbar() {
 
     return () => document.body.classList.remove("overflow-hidden");
   }, [isOpen]);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   const handleNavigate = () => {
     setIsOpen(false);
@@ -80,7 +85,10 @@ export default function Navbar() {
           <div className="flex justify-center items-center gap-7">
             <div className="hidden lg:flex gap-12 text-lg font-semibold">
               {headerData?.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive =
+                  link.key === "home"
+                    ? pathname === "/"
+                    : pathname === link.href;
 
                 return (
                   <NavLink
@@ -98,6 +106,7 @@ export default function Navbar() {
               <ThemeToggle />
               <Link
                 href="/menu"
+                onClick={() => setIsOpen(false)}
                 className={cn(
                   buttonVariants(),
                   "hidden lg:flex gap-4 bg-red-950 dark:bg-orange-600 text-xs text-white font-semibold p-5 hover:bg-red-900 dark:hover:bg-orange-700",
@@ -129,7 +138,8 @@ export default function Navbar() {
             className=" backdrop-blur-xl fixed top-19 left-0 w-full h-[calc(100vh-76px)] z-50 lg:hidden bg-linear-to-b from-orange-100/95 to-orange-200/95 text-red-950 dark:from-red-950/90 dark:to-red-900/90 dark:text-white flex flex-col justify-center items-center gap-6"
           >
             {headerData?.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive =
+                link.key === "home" ? pathname === "/" : pathname === link.href;
 
               return (
                 <NavLink

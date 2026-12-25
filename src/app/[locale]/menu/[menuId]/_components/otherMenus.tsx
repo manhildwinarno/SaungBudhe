@@ -10,7 +10,6 @@ interface OtherMenusProps {
 export default function OtherMenusCard({ currentId, menus }: OtherMenusProps) {
   const randomizedMenu = (menus || [])
     .filter((item) => item.id !== currentId)
-    .sort(() => Math.random() - 0.5)
     .slice(0, 3);
 
   return (

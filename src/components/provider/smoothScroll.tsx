@@ -71,6 +71,8 @@ function HashScroller() {
         lenisRef.current?.scrollTo(hash, { offset: 0 });
       }, 100);
       return () => clearTimeout(timeoutId);
+    } else {
+      lenisRef.current?.scrollTo(0, { immediate: true });
     }
   }, [pathname]);
 

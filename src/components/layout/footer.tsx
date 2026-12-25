@@ -25,15 +25,24 @@ export default function Footer() {
   ) => {
     e.preventDefault();
     if (pathname === "/") {
-      if (lenis) {
+      if (target === "#home") {
+        lenis?.scrollTo(0);
+        window.history.pushState(null, "", "/");
+        return;
+      } else if (lenis) {
         lenis.scrollTo(target);
       } else {
         document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
       }
       window.history.pushState(null, "", target);
     } else {
-      sessionStorage.setItem("scrollTarget", target);
-      router.push("/", { scroll: false });
+      if (target === "#home") {
+        router.push("/");
+        return;
+      } else {
+        sessionStorage.setItem("scrollTarget", target);
+        router.push("/", { scroll: false });
+      }
     }
   };
   return (

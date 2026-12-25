@@ -27,7 +27,7 @@ export default function TestimonialCard({
             {name}
           </CardTitle>
           <CardDescription className="font-medium text-neutral-500 dark:text-neutral-500">
-            "{menuName}"
+            &ldquo;{menuName}&rdquo;
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
