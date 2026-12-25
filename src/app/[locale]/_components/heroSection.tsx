@@ -1,10 +1,11 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import Image from "next/image";
 import { useLenis } from "lenis/react";
 import MotionWrapper from "@/components/provider/motionWrapper";
 import { useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
 
 export default function HeroSection() {
   const lenis = useLenis();
@@ -63,14 +64,15 @@ export default function HeroSection() {
               {t("subtitle")}
             </p>
           </div>
-          <a href="#menu" onClick={handleScroll}>
-            <Button
-              className={
-                "bg-red-950 dark:bg-orange-600 p-5 w-full sm:w-36 md:w-56 lg:w-64 rounded-2xl font-medium lg:text-lg hover:bg-red-900 dark:hover:bg-orange-700 text-white"
-              }
-            >
-              {t("cta_button")}
-            </Button>
+          <a
+            href="#menu"
+            onClick={handleScroll}
+            className={cn(
+              buttonVariants(),
+              "bg-red-950 dark:bg-orange-600 p-5 w-full sm:w-36 md:w-56 lg:w-64 rounded-2xl font-medium lg:text-lg hover:bg-red-900 dark:hover:bg-orange-700 text-white",
+            )}
+          >
+            {t("cta_button")}
           </a>
         </MotionWrapper>
       </div>

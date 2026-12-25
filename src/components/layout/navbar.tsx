@@ -8,13 +8,14 @@ import NavLink from "@/components/ui/navLink";
 import { Link } from "@/i18n/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { headerData } from "@/lib/data";
-import { Button } from "../ui/button";
+import { buttonVariants } from "../ui/button";
 import { AnimatePresence } from "framer-motion";
 import { motion } from "framer-motion";
 import { ShoppingCart } from "lucide-react";
 import ThemeToggle from "@/components/ui/themeToggle";
 import LanguageSwitcher from "../ui/languageSwitcher";
 import { useTranslations } from "next-intl";
+import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -95,14 +96,22 @@ export default function Navbar() {
             <div className="flex justify-center items-center gap-2 sm:gap-4">
               <LanguageSwitcher />
               <ThemeToggle />
-              <Button className="hidden lg:flex gap-4 bg-red-950 dark:bg-orange-600 text-xs text-white font-semibold p-5">
-                <ShoppingCart />
-                <Link href="/menu">{t("cta_button")}</Link>
-              </Button>
+              <Link
+                href="/menu"
+                className={cn(
+                  buttonVariants(),
+                  "hidden lg:flex gap-4 bg-red-950 dark:bg-orange-600 text-xs text-white font-semibold p-5 hover:bg-red-900 dark:hover:bg-orange-700",
+                )}
+              >
+                <ShoppingCart /> {t("cta_button")}
+              </Link>
 
               <button
                 className="lg:hidden text-red-950 dark:text-white"
                 onClick={() => setIsOpen(!isOpen)}
+                type="button"
+                aria-expanded={isOpen}
+                aria-label="Menu button"
               >
                 <Hamburger toggled={isOpen} toggle={setIsOpen} />
               </button>
@@ -127,16 +136,23 @@ export default function Navbar() {
                   key={link?.key}
                   href={link?.href}
                   className={`mx-auto text-2xl py-6 px-8 w-full text-center font-semibold ${isActive ? "text-orange-600" : "text-red-950 dark:text-white"}`}
-                  title={link?.key}
+                  title={t(`links.${link.key}`)}
                   onHashClick={handleScroll}
                   onNavigate={handleNavigate}
                 />
               );
             })}
-            <Button className="flex gap-4 bg-white dark:bg-orange-600 text-lg text-red-900/75 dark:text-white font-semibold py-6 px-8 rounded-full">
+
+            <Link
+              href="/menu"
+              className={cn(
+                buttonVariants(),
+                "flex gap-4 bg-white dark:bg-orange-600 text-lg text-red-900/75 dark:text-white font-semibold py-6 px-8 rounded-full",
+              )}
+            >
               <ShoppingCart />
-              <Link href="/menu">Order Now!</Link>
-            </Button>
+              {t("cta_button")}
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

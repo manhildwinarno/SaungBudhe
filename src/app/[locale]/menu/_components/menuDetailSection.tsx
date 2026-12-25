@@ -9,6 +9,7 @@ import MenuSearchBar from "./menuSearchBar";
 import MenuCard from "@/components/ui/menuCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
 import { useLocale, useTranslations } from "next-intl";
+import MenuCardSkeleton from "@/components/ui/menuCardSkeleton";
 
 export default function MenuDetailSection() {
   const [menus, setMenus] = useState<MenuItemsType[]>([]);
@@ -42,7 +43,18 @@ export default function MenuDetailSection() {
 
   if (loading)
     return (
-      <p className="text-red-950 dark:text-white text-center">{t("loading")}</p>
+      <section className="bg-orange-300/50 dark:bg-red-900 overflow-hidden">
+        <div className="flex-row justify-center min-h-200 mt-8 p-8 md:p-16">
+          <p className="text-red-950 dark:text-white text-center">
+            {t("loading")}
+          </p>
+          <div className="flex flex-col md:grid md:grid-cols-3 gap-4 md:gap-8 w-full mt-12">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <MenuCardSkeleton key={i}></MenuCardSkeleton>
+            ))}
+          </div>
+        </div>
+      </section>
     );
 
   return (

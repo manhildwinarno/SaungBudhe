@@ -83,7 +83,8 @@
     "recommendation": "Coba yang ini juga!",
     "wa_message": "Halo, Saya ingin memesan {itemName}",
     "wa_spice": ", Level Pedas: {spiceLevel}",
-    "buy_button": "Beli Sekarang!"
+    "buy_button": "Beli Sekarang!",
+    "aria_spice_order": "Tingkat Kepedasan level"
   },
   "menu_search_bar": {
     "input_placeholder": "Sedang mencari menu favoritmu",

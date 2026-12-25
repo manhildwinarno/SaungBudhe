@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Button } from "./button";
+import { cn } from "@/lib/utils";
 
 interface BuyButtonProps {
   itemName?: string;
@@ -23,15 +23,13 @@ export default function BuyNowButton({
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <Button className={className}>
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        className="w-full"
-        rel="noopener noreferrer"
-      >
-        {t("buy_button")}
-      </a>
-    </Button>
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      className={cn("inline-flex items-center justify-center", className)}
+      rel="noopener noreferrer"
+    >
+      {t("buy_button")}
+    </a>
   );
 }

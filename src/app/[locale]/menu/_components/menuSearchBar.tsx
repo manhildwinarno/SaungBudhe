@@ -25,7 +25,7 @@ export default function MenuSearchBar({
         aria-label={t("aria_label")}
         className="absolute right-1 top-1/2 -translate-y-1/2 bg-white flex justify-center items-center pr-3 py-2 rounded-r-full rounded-l-none border-none outline-0"
       >
-        <SearchIcon />
+        <SearchIcon className="text-black" />
       </button>
     </div>
   );

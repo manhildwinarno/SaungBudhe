@@ -23,13 +23,13 @@ export default async function MenuSection() {
     >
       <div className="w-full min-h-146.5 md:min-h-163.75 flex justify-start items-start lg:items-center px-5 py-12 sm:px-12 sm:py-16 lg:p-20">
         <div className="flex flex-col gap-8 w-full">
-          <h1 className="font-bold text-3xl sm:text-[40px] text-red-950 dark:text-white">
+          <h2 className="font-bold text-3xl sm:text-[40px] text-red-950 dark:text-white">
             {t.rich("title", {
               highlight: (chunks) => (
                 <span className="text-orange-600">{chunks}</span>
               ),
             })}
-          </h1>
+          </h2>
           <MotionWrapper direction="right" duration={1}>
             <Carousel className="w-full" opts={{ align: "start", loop: true }}>
               <CarouselContent className="-ml-3 sm:-ml-4">

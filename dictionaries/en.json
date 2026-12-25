@@ -83,7 +83,8 @@
     "recommendation": "You Might Also Love These!",
     "wa_message": "Hello, I would like to order {itemName}",
     "wa_spice": ", Spice Level: {spiceLevel}",
-    "buy_button": "Buy Now!"
+    "buy_button": "Buy Now!",
+    "aria_spice_order": "Spice level"
   },
   "menu_search_bar": {
     "input_placeholder": "Find your next favorite...",

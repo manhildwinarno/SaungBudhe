@@ -23,11 +23,15 @@ export default function SpiceGauge() {
         onMouseLeave={() => setHoverLevel(0)}
       >
         {Array.from({ length: 5 }).map((_, index) => (
-          <div
+          <button
+            type="button"
+            aria-label={t(`levels.${levelKeys[index]}`)}
+            onFocus={() => setHoverLevel(index + 1)}
+            onBlur={() => setHoverLevel(0)}
             key={index}
             onMouseEnter={() => setHoverLevel(index + 1)}
             onClick={() => setHoverLevel(index + 1)}
-            className={`w-full cursor-pointer ${index === 0 ? "rounded-l-2xl" : ""} ${index === 4 ? "rounded-r-2xl" : ""} ${index < hoverLevel ? colors[index] : "bg-gray-500"}`}
+            className={`w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-orange-600 focus-visible:z-10 ${index === 0 ? "rounded-l-2xl" : ""} ${index === 4 ? "rounded-r-2xl" : ""} ${index < hoverLevel ? colors[index] : "bg-gray-500"}`}
           />
         ))}
       </div>
