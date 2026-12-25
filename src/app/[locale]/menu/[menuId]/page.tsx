@@ -1,8 +1,9 @@
 import { getAllMenus, getMenuById } from "@/lib/api";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import OtherMenusCard from "./_components/otherMenus";
 import MenuDetailsCard from "./_components/menuDetailsCard";
 import MotionWrapper from "@/components/provider/motionWrapper";
+import { getTranslations } from "next-intl/server";
 
 export default async function MenuDetails({
   params,
@@ -13,14 +14,16 @@ export default async function MenuDetails({
   const item = await getMenuById(menuId);
   const allMenus = await getAllMenus();
 
+  const t = await getTranslations("menu_detail");
+
   if (!item) {
     return (
       <>
         <div className="flex justify-center items-center min-h-130 bg-orange-300/50 dark:bg-red-900">
           <h1 className="text-4xl text-red-950 dark:text-white text-center font-bold">
-            Menu Not Found
+            {t("not_found")}
           </h1>
-          <Link href="/menu">See all Menus</Link>
+          <Link href="/menu">{t("all_menus")}</Link>
         </div>
       </>
     );
@@ -32,7 +35,7 @@ export default async function MenuDetails({
         href="/menu"
         className="self-start bg-red-950 hover:bg-red-900 dark:bg-orange-600 dark:hover:bg-orange-700 transition-colors duration-300 text-white text-xs font-semibold rounded-xl p-3"
       >
-        &larr; Back to Menu
+        &larr; {t("cta_button")}
       </Link>
       <MenuDetailsCard
         id={item.id}
@@ -47,7 +50,7 @@ export default async function MenuDetails({
         direction="right"
         className="self-start text-xl font-extrabold text-red-950 dark:text-white mb-1"
       >
-        Try these too!
+        {t("recommendation")}
       </MotionWrapper>
       <OtherMenusCard currentId={item.id} menus={allMenus} />
     </section>

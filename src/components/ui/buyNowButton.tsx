@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Button } from "./button";
 
 interface BuyButtonProps {
@@ -11,8 +14,12 @@ export default function BuyNowButton({
   className = "",
   spiceLevel,
 }: BuyButtonProps) {
+  const t = useTranslations("menu_detail");
   const phoneNumber = 6281319814263;
-  const message = `Halo, Saya ingin memesan ${itemName}${spiceLevel ? `, Level Pedas: ${spiceLevel}` : ""}`;
+  const baseMessage = t("wa_message", { itemName: itemName ?? "" });
+  const message = spiceLevel
+    ? `${baseMessage}${t("wa_spice", { spiceLevel })}`
+    : baseMessage;
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -23,7 +30,7 @@ export default function BuyNowButton({
         className="w-full"
         rel="noopener noreferrer"
       >
-        Buy Now
+        {t("buy_button")}
       </a>
     </Button>
   );

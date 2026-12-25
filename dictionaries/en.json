@@ -77,7 +77,13 @@
   "menu_detail": {
     "loading": "Getting your menu ready...",
     "title": "What sounds good today?",
-    "not_found": "This menu isn't available yet..."
+    "not_found": "This menu isn't available yet...",
+    "all_menus": "Explore Our Full Menu",
+    "cta_button": "Back to Menu",
+    "recommendation": "You Might Also Love These!",
+    "wa_message": "Hello, I would like to order {itemName}",
+    "wa_spice": ", Spice Level: {spiceLevel}",
+    "buy_button": "Buy Now!"
   },
   "menu_search_bar": {
     "input_placeholder": "Find your next favorite...",

@@ -77,7 +77,13 @@
   "menu_detail": {
     "loading": "Menyiapkan Menu...",
     "title": "Mau pesan apa hari ini?",
-    "not_found": "Waduh, Menu belum siap nih..."
+    "not_found": "Waduh, Menu belum siap nih...",
+    "all_menus": "Lihat semua menu kami",
+    "cta_button": "Kembali ke Menu",
+    "recommendation": "Coba yang ini juga!",
+    "wa_message": "Halo, Saya ingin memesan {itemName}",
+    "wa_spice": ", Level Pedas: {spiceLevel}",
+    "buy_button": "Beli Sekarang!"
   },
   "menu_search_bar": {
     "input_placeholder": "Sedang mencari menu favoritmu",
