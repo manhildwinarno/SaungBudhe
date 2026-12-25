@@ -12,5 +12,33 @@
     "title": "Sensasi Mie Hotplate <highlight>yang Panasnya Pantang Padam!</highlight>",
     "subtitle": "Nikmati gurihnya kuah tipis rahasia Mie Gachoor Mak'e. Disajikan mendidih di atas hotplate, nikmat dan hangat dari suapan pertama hingga terakhir.",
     "cta_button": "Lihat Semua Menu"
+  },
+  "about": {
+    "pangsit": {
+      "title": "Pangsit Crispy",
+      "description": "Kriuk dari pangsit membuat makanan semakin nagih...."
+    },
+    "ayam": {
+      "title": "Ayam Suwir",
+      "description": "Membuat mie penuh cita rasa dengan suwir-an ayam yang nagih...."
+    },
+    "hotplate": {
+      "title": "Hotplate",
+      "description": "Menjaga Mie tetap hangat ketika masuk mulut..."
+    },
+    "sayuran": {
+      "title": "Sayuran Segar",
+      "description": "Segarnya sayur membuat makanan lebih nikmat di mulut..."
+    },
+    "spice_gauge": {
+      "hint": "Hover atau sentuh untuk coba!",
+      "levels": {
+        "none": "Tidak Pedas",
+        "mild": "Sedikit Pedas",
+        "medium": "Sedang",
+        "hot": "Pedas",
+        "extreme": "Sangat Pedas!!"
+      }
+    }
   }
 }

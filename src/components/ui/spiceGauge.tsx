@@ -1,9 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 export default function SpiceGauge() {
   const [hoverLevel, setHoverLevel] = useState(0);
+  const t = useTranslations("about.spice_gauge");
 
   const colors = [
     "bg-green-500",
@@ -12,13 +14,7 @@ export default function SpiceGauge() {
     "bg-red-500",
     "bg-red-700",
   ];
-  const labels = [
-    "Tidak Pedas",
-    "Sedikit Pedas",
-    "Sedang",
-    "Pedas",
-    "Sangat Pedas!!",
-  ];
+  const levelKeys = ["none", "mild", "medium", "hot", "extreme"] as const;
 
   return (
     <div className="flex flex-col justify-center items-center">
@@ -30,12 +26,13 @@ export default function SpiceGauge() {
           <div
             key={index}
             onMouseEnter={() => setHoverLevel(index + 1)}
+            onClick={() => setHoverLevel(index + 1)}
             className={`w-full cursor-pointer ${index === 0 ? "rounded-l-2xl" : ""} ${index === 4 ? "rounded-r-2xl" : ""} ${index < hoverLevel ? colors[index] : "bg-gray-500"}`}
           />
         ))}
       </div>
       <p className="text-red-950 dark:text-white text-xl font-semibold mt-4">
-        {hoverLevel > 0 ? labels[hoverLevel - 1] : "Hover untuk coba!"}
+        {hoverLevel > 0 ? t(`levels.${levelKeys[hoverLevel - 1]}`) : t("hint")}
       </p>
     </div>
   );

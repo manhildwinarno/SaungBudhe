@@ -1,8 +1,11 @@
 import MotionWrapper from "@/components/provider/motionWrapper";
 import SpiceGauge from "@/components/ui/spiceGauge";
 import { details } from "@/lib/data";
+import { useTranslations } from "next-intl";
 
 export default function AboutUsSection() {
+  const t = useTranslations("about");
+
   return (
     <section
       id="about"
@@ -20,53 +23,20 @@ export default function AboutUsSection() {
           loading="lazy"
         />
 
-        <MotionWrapper
-          duration={0.8}
-          className="absolute top-[9%] left-[6%] max-w-[18%]"
-        >
-          <h3 className="text-red-950 dark:text-white font-bold text-[clamp(0.75rem,1.8vw,1.5rem)] leading-tight">
-            Pangsit Crispy
-          </h3>
-          <p className="text-red-900 dark:text-white/70 text-[clamp(0.6rem,1.2vw,1rem)] mt-1 leading-snug">
-            Kriuk dari pangsit membuat makanan semakin nagih....
-          </p>
-        </MotionWrapper>
-
-        <MotionWrapper
-          duration={0.8}
-          className="absolute top-[8%] right-[0%] max-w-[20%]"
-        >
-          <h3 className="text-red-950 dark:text-white font-bold text-[clamp(0.75rem,1.8vw,1.5rem)] leading-tight">
-            Ayam Suwir
-          </h3>
-          <p className="text-red-900 dark:text-white/70 text-[clamp(0.6rem,1.2vw,1rem)] mt-1 leading-snug">
-            Membuat mie penuh cita rasa dengan suwir-an ayam yang nagih....
-          </p>
-        </MotionWrapper>
-
-        <MotionWrapper
-          duration={0.8}
-          className="absolute bottom-[12%] left-[0%] max-w-[18%]"
-        >
-          <h3 className="text-red-950 dark:text-white font-bold text-[clamp(0.75rem,1.8vw,1.5rem)] leading-tight">
-            Hotplate
-          </h3>
-          <p className="text-red-900 dark:text-white/70 text-[clamp(0.6rem,1.2vw,1rem)] mt-1 leading-snug">
-            Menjaga Mie tetap hangat ketika masuk mulut...
-          </p>
-        </MotionWrapper>
-
-        <MotionWrapper
-          duration={0.8}
-          className="absolute top-[72%] right-0 max-w-[20%]"
-        >
-          <h3 className="text-red-950 dark:text-white font-bold text-[clamp(0.75rem,1.8vw,1.5rem)] leading-tight">
-            Sayuran Segar
-          </h3>
-          <p className="text-red-900 dark:text-white/70 text-[clamp(0.6rem,1.2vw,1rem)] mt-1 leading-snug">
-            Segarnya sayur membuat makanan lebih nikmat di mulut...
-          </p>
-        </MotionWrapper>
+        {details.map((item) => (
+          <MotionWrapper
+            duration={0.8}
+            key={item.key}
+            className={item.position}
+          >
+            <h3 className="text-red-950 dark:text-white font-bold text-[clamp(0.75rem,1.8vw,1.5rem)] leading-tight">
+              {t(`${item.key}.title`)}
+            </h3>
+            <p className="text-red-900 dark:text-white/70 text-[clamp(0.6rem,1.2vw,1rem)] mt-1 leading-snug">
+              {t(`${item.key}.description`)}
+            </p>
+          </MotionWrapper>
+        ))}
       </MotionWrapper>
 
       <div className="block lg:hidden w-full px-6 md:px-12 max-w-4xl mx-auto">
@@ -78,19 +48,19 @@ export default function AboutUsSection() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-12">
-          {details.map((item, idx) => (
+          {details.map((item) => (
             <MotionWrapper
               duration={0.8}
-              key={idx}
+              key={item.key}
               className="flex items-start gap-4"
             >
               <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-red-900 dark:bg-orange-600 mt-2 shrink-0" />
               <div>
                 <h3 className="text-red-950 dark:text-white font-bold text-xl md:text-2xl leading-tight">
-                  {item.title}
+                  {t(`${item.key}.title`)}
                 </h3>
                 <p className="text-red-950 dark:text-white/80 text-sm md:text-base mt-2 leading-relaxed">
-                  {item.description}
+                  {t(`${item.key}.description`)}
                 </p>
               </div>
             </MotionWrapper>

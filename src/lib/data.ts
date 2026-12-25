@@ -23,30 +23,24 @@ export const menuType = [
   { title: "Minuman", value: "minuman" },
 ];
 
-interface DetailsType {
-  title: string;
-  description: string;
-}
-
-export const details: DetailsType[] = [
+export const details = [
   {
-    title: "Pangsit Crispy",
-    description: "Kriuk dari pangsit membuat makanan semakin nagih....",
+    key: "pangsit",
+    position: "absolute top-[9%] left-[6%] max-w-[18%]",
   },
   {
-    title: "Ayam Suwir",
-    description:
-      "Membuat mie penuh cita rasa dengan suwir-an ayam yang nagih....",
+    key: "ayam",
+    position: "absolute top-[8%] right-[0%] max-w-[20%]",
   },
   {
-    title: "Hotplate",
-    description: "Menjaga Mie tetap hangat ketika masuk mulut...",
+    key: "hotplate",
+    position: "absolute bottom-[12%] left-[0%] max-w-[18%]",
   },
   {
-    title: "Sayuran Segar",
-    description: "Segarnya sayur membuat makanan lebih nikmat di mulut...",
+    key: "sayuran",
+    position: "absolute top-[72%] right-0 max-w-[20%]",
   },
-];
+] as const;
 
 export const contactInfo = [
   {

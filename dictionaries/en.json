@@ -12,5 +12,33 @@
     "title": "The sensation of hotplate noodles that <highlight>never go out of heat!</highlight>",
     "subtitle": "Savor the deliciousness of the secret thin broth of Mie Gachoor Mak'e. Served boiling on a hotplate, it's delicious and warm from the first bite to the last.",
     "cta_button": "View All Menus"
+  },
+  "about": {
+    "pangsit": {
+      "title": "Crispy Dumplings",
+      "description": "Add an irresistible crunch to every bite with our crispy dumplings."
+    },
+    "ayam": {
+      "title": "Savory Shredded Chicken",
+      "description": "Tender, savory shredded chicken takes every bite of our noodles to the next level."
+    },
+    "hotplate": {
+      "title": "Sizzling Hotplate",
+      "description": "Served sizzling hot, so your noodles stay warm and delicious to the very last bite."
+    },
+    "sayuran": {
+      "title": "Fresh Vegetables",
+      "description": "Crisp, refreshing vegetables add a fresh burst of flavor to every bite."
+    },
+    "spice_gauge": {
+      "hint": "Hover or tap to explore!",
+      "levels": {
+        "none": "No Heat",
+        "mild": "Mild",
+        "medium": "Medium",
+        "hot": "Hot",
+        "extreme": "Extra Hot!!"
+      }
+    }
   }
 }
