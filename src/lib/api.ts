@@ -18,8 +18,10 @@ export async function getMenuById(id: string, locale: string = "id") {
   return res.json();
 }
 
-export async function getTestimonials() {
-  const res = await fetch(`${BASE_URL}/api/testimonials`);
+export async function getTestimonials(locale: string = "id") {
+  const res = await fetch(
+    `${BASE_URL}/api/testimonials?locale=${encodeURIComponent(locale)}`,
+  );
   if (!res.ok) throw new Error("Failed to fetch");
   return res.json();
 }

@@ -2,11 +2,12 @@ import MotionWrapper from "@/components/provider/motionWrapper";
 import TestimonialCard from "@/components/ui/testimonialCard";
 import { getTestimonials } from "@/lib/api";
 import { TestimonialsType } from "@/lib/testimonials";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 export default async function TestimonialsSection() {
   const t = await getTranslations("testimonials");
-  const testimonials = await getTestimonials();
+  const locale = await getLocale();
+  const testimonials = await getTestimonials(locale);
   return (
     <section
       id="testimonials"
