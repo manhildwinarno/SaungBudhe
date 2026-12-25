@@ -13,6 +13,13 @@
     "subtitle": "Nikmati gurihnya kuah tipis rahasia Mie Gachoor Mak'e. Disajikan mendidih di atas hotplate, nikmat dan hangat dari suapan pertama hingga terakhir.",
     "cta_button": "Lihat Semua Menu"
   },
+  "menu_section": {
+    "title": "Menu <highlight>Gachoor</highlight> Favorit",
+    "detail_button": "Lihat Detail"
+  },
+  "testimonials": {
+    "title": "Apa Kata Pelanggan Kami?"
+  },
   "about": {
     "pangsit": {
       "title": "Pangsit Crispy",

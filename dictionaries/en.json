@@ -13,6 +13,13 @@
     "subtitle": "Savor the deliciousness of the secret thin broth of Mie Gachoor Mak'e. Served boiling on a hotplate, it's delicious and warm from the first bite to the last.",
     "cta_button": "View All Menus"
   },
+  "menu_section": {
+    "title": "Top <highlight>Gachoor</highlight> Menu",
+    "detail_button": "See Details"
+  },
+  "testimonials": {
+    "title": "What Our Customers Say"
+  },
   "about": {
     "pangsit": {
       "title": "Crispy Dumplings",

@@ -1,5 +1,8 @@
-import Link from "next/link";
+"use client";
+
+import { Link } from "@/i18n/navigation";
 import { Button } from "./button";
+import { useTranslations } from "next-intl";
 
 interface Props {
   id: string | number;
@@ -7,10 +10,12 @@ interface Props {
 }
 
 export default function DetailButton({ className, id }: Props) {
+  const t = useTranslations("menu_section");
+
   return (
     <Button className={className}>
       <Link href={`/menu/${id}`} className="w-full" rel="noopener noreferrer">
-        See Details
+        {t("detail_button")}
       </Link>
     </Button>
   );
