@@ -65,9 +65,9 @@ _Goal: Learn intermediate-to-advanced concepts through real features_
 - [x] **Dark/Light Mode Toggle** — Learn CSS variables, `next-themes`, and theming systems
 - [x] **Page Transitions** — Use Framer Motion's `AnimatePresence` for smooth page transitions between routes
 - [x] **i18n (Internationalization)** — Add English support using `next-intl` or `next-i18next` — great for learning how real apps handle multiple languages
-- [ ] **Analytics** — Add Google Analytics or Vercel Analytics to track visitors
+- [x] **Analytics** — Add Google Analytics or Vercel Analytics to track visitors
 - [x] **Accessibility Audit** — Learn semantic HTML, ARIA labels, keyboard navigation, and screen reader support — essential for professional web development
-- [ ] **Deploy to Vercel** — Get a real `.vercel.app` domain, learn CI/CD, preview deployments
+- [x] **Deploy to Vercel** — Get a real `.vercel.app` domain, learn CI/CD, preview deployments
 
 ---
 
