@@ -85,7 +85,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center">
           <Link href="/">
             <Image
-              src="/logo-gachoor.webp"
+              src="/saungBudhe-logo.webp"
               alt="Mie Gachoor logo"
               width={60}
               height={60}

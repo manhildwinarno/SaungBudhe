@@ -47,9 +47,9 @@ export default function Footer() {
   };
   return (
     <footer className="w-full bg-orange-300/50 dark:bg-red-950 min-h-46.25 flex flex-col lg:flex-row justify-center lg:justify-around items-center text-red-900 dark:text-white p-7 gap-3 font-semibold">
-      <div className="hidden lg:flex flex-col justify-center max-w-52">
+      <div className="hidden lg:flex flex-col justify-center max-w-52 gap-4">
         <Image
-          src="/logo-gachoor.webp"
+          src="/saungBudhe-logo.webp"
           alt="Logo Mie Gachoor"
           width={80}
           height={80}

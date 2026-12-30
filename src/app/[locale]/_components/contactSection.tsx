@@ -28,15 +28,6 @@ export default function ContactSection() {
               <h2 className="text-red-950 dark:text-white font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight">
                 {t("visit")}
               </h2>
-              <div className="relative w-16 h-16 shrink-0">
-                <Image
-                  src="/logo-gachoor.webp"
-                  alt="Gachoor logo"
-                  fill
-                  sizes="64px"
-                  className="object-contain"
-                />
-              </div>
             </div>
 
             <div className="flex flex-col gap-6">

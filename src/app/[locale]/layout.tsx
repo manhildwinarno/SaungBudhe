@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/layout/navbar";
@@ -20,9 +20,13 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Mie Gachoor Saung Budhe",
+  title: "Saung Budhe",
   description:
-    "Sensasi Mie Hotplate yang Panasnya Pantang Padam! Nikmati gurihnya kuah tipis rahasia Mie Gachoor Mak'e. Cobain menu lainnya seperti Mie Mercon, Mie Kuah Nyemek, dan lainnya!",
+    "Nikmati sensasi mie hotplate yang panasnya pantang padam dengan kuah gurih racikan khas Saung Budhe. Coba juga Mie Mercon, Mie Kuah Nyemek, dan menu lainnya!",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#450a0a",
 };
 
 type Props = {
