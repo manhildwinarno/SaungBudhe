@@ -2,6 +2,7 @@ import MotionWrapper from "@/components/provider/motionWrapper";
 import SpiceGauge from "@/components/ui/spiceGauge";
 import { details } from "@/lib/data";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 export default function AboutUsSection() {
   const t = useTranslations("about");
@@ -16,11 +17,13 @@ export default function AboutUsSection() {
         duration={1}
         className="hidden lg:block relative w-full max-w-6xl mx-auto aspect-16/7"
       >
-        <img
+        <Image
           src="/about-image.webp"
           alt="Mie Hotplate Gachoor"
           className="w-full h-full object-contain"
           loading="lazy"
+          fill
+          sizes="(max-width: 1152px) 100vw, 1152px"
         />
 
         {details.map((item) => (
@@ -40,12 +43,16 @@ export default function AboutUsSection() {
       </MotionWrapper>
 
       <div className="block lg:hidden w-full px-6 md:px-12 max-w-4xl mx-auto">
-        <img
-          src="/about-image-2.webp"
-          alt="Mie Hotplate Gachoor"
-          className="block mx-auto rounded-[3rem] w-72 md:w-96 object-cover mb-12 shadow-lg"
-          loading="lazy"
-        />
+        <div className="relative mx-auto w-72 md:w-96 aspect-4/3 mb-12 rounded-[3rem] overflow-hidden shadow-lg">
+          <Image
+            src="/about-image-2.webp"
+            alt="Mie Hotplate Gachoor"
+            className="object-cover"
+            loading="lazy"
+            sizes="(max-width: 768px) 288px, 384px"
+            fill
+          />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-x-12">
           {details.map((item) => (

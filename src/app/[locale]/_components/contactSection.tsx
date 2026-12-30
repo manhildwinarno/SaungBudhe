@@ -11,27 +11,19 @@ export default function ContactSection() {
   return (
     <section id="contact" className="bg-orange-300/50 dark:bg-red-950">
       <div className="max-w-6xl mx-auto px-4 py-12 sm:py-16 lg:py-20">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch">
-          <MotionWrapper
-            as="div"
-            duration={1}
-            direction="none"
-            className="w-full lg:w-1/2 rounded-2xl overflow-hidden shadow-2xl min-h-65 sm:min-h-80 lg:min-h-0 shrink-0"
-          >
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 lg:items-stretch">
+          <div className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-auto lg:min-h-80 rounded-2xl overflow-hidden shadow-2xl">
             <iframe
               src={EMBED_URL}
-              width="100%"
-              height="100%"
-              style={{ border: 0, minHeight: "260px", display: "block" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title={t("map_title")}
-              className="w-full h-full"
+              className="absolute inset-0 w-full h-full border-0 block"
             />
-          </MotionWrapper>
+          </div>
 
-          <div className="flex flex-col justify-center gap-7 w-full lg:w-1/2">
+          <div className="flex flex-col justify-center gap-7 w-full">
             <div className="flex items-center justify-between gap-4">
               <h2 className="text-red-950 dark:text-white font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight">
                 {t("visit")}
@@ -41,6 +33,7 @@ export default function ContactSection() {
                   src="/logo-gachoor.webp"
                   alt="Gachoor logo"
                   fill
+                  sizes="64px"
                   className="object-contain"
                 />
               </div>

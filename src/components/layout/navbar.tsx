@@ -68,8 +68,6 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
-  if (pathname.startsWith("/studio")) return null;
-
   const items = useCartStore((state) => state.items);
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -78,6 +76,8 @@ export default function Navbar() {
     () => true,
     () => false,
   );
+
+  if (pathname.startsWith("/studio")) return null;
 
   return (
     <>
@@ -130,15 +130,13 @@ export default function Navbar() {
                 )}
               </Link>
 
-              <button
-                className="lg:hidden text-red-950 dark:text-white"
-                onClick={() => setIsOpen(!isOpen)}
-                type="button"
-                aria-expanded={isOpen}
-                aria-label="Menu button"
-              >
-                <Hamburger toggled={isOpen} toggle={setIsOpen} />
-              </button>
+              <div className="lg:hidden text-red-950 dark:text-white">
+                <Hamburger
+                  toggled={isOpen}
+                  toggle={setIsOpen}
+                  label="Toggle menu"
+                />
+              </div>
             </div>
           </div>
         </div>

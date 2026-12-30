@@ -34,7 +34,7 @@ export default function HeroSection() {
             alt="Mie Hotplate Gachoor"
             fill
             quality={90}
-            priority
+            sizes="50vw"
             className="object-contain object-top-right"
           />
         </div>
@@ -45,6 +45,7 @@ export default function HeroSection() {
             fill
             quality={80}
             priority
+            fetchPriority="high"
             className="object-cover object-center"
           />
         </div>
@@ -69,7 +70,7 @@ export default function HeroSection() {
             onClick={handleScroll}
             className={cn(
               buttonVariants(),
-              "bg-red-950 dark:bg-orange-600 p-5 w-full sm:w-36 md:w-56 lg:w-64 rounded-2xl font-medium lg:text-lg hover:bg-red-900 dark:hover:bg-orange-700 text-white",
+              "bg-red-950 dark:bg-orange-700 p-5 w-full sm:w-36 md:w-56 lg:w-64 rounded-2xl font-medium lg:text-lg hover:bg-red-900 dark:hover:bg-orange-700 text-white",
             )}
           >
             {t("cta_button")}
