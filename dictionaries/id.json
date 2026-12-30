@@ -84,7 +84,9 @@
     "wa_message": "Halo, Saya ingin memesan {itemName}",
     "wa_spice": ", Level Pedas: {spiceLevel}",
     "buy_button": "Beli Sekarang!",
-    "aria_spice_order": "Tingkat Kepedasan level"
+    "aria_spice_order": "Tingkat Kepedasan level",
+    "cart_button": "Tambahkan ke Keranjang",
+    "added_to_cart": "Ditambahkan!"
   },
   "menu_search_bar": {
     "input_placeholder": "Cari menu favoritmu...",
@@ -98,6 +100,19 @@
     "jepang": "Jepang",
     "snack": "Camilan",
     "minuman": "Minuman"
+  },
+  "cart": {
+    "title": "Keranjangmu",
+    "spice_level": "Level Pedas",
+    "empty_cart": "Keranjang kamu masih kosong",
+    "empty_cart_description": "Yuk pilih menu favoritmu dulu sebelum checkout!",
+    "cta_menu_button": "Lihat Menu",
+    "summary_header": "Ringkasan Belanja",
+    "wa_cta_button": "Pesan via WhatsApp",
+    "aria_delete_button": "Hapus",
+    "aria_minus_button": "Kurangi jumlah",
+    "aria_plus_button": "Tambah jumlah",
+    "loading": "Memuat keranjang..."
   },
   "error": {
     "title": "Waduh, ada masalah nih di dapur kami!",

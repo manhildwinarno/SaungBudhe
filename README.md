@@ -78,7 +78,7 @@ _Goal: Transform this into a portfolio piece that impresses recruiters_
 - [ ] **Admin Dashboard** — Build a simple `/admin` page (protected with authentication) where the owner can manage menu items
 - [ ] **Authentication** — Learn NextAuth.js or Clerk for login
 - [ ] **Database** — Store menu items in Supabase or PlanetScale instead of a static file
-- [ ] **Order System** — Basic cart → checkout → WhatsApp confirmation flow
+- [x] **Order System** — Basic cart → checkout → WhatsApp confirmation flow
 - [ ] **PWA (Progressive Web App)** — Make the site installable on phones with offline support
 - [ ] **Input Validation & Security** — Sanitize user inputs, prevent XSS, add rate limiting to API routes — learn how to protect your app
 - [ ] **Automated Testing** — Add Playwright or Cypress E2E tests for the critical user flows

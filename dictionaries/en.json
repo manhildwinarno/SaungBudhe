@@ -84,7 +84,9 @@
     "wa_message": "Hello, I would like to order {itemName}",
     "wa_spice": ", Spice Level: {spiceLevel}",
     "buy_button": "Buy Now!",
-    "aria_spice_order": "Spice level"
+    "aria_spice_order": "Spice level",
+    "cart_button": "Add to Cart",
+    "added_to_cart": "Added!"
   },
   "menu_search_bar": {
     "input_placeholder": "Find your next favorite...",
@@ -98,6 +100,19 @@
     "jepang": "Japanese",
     "snack": "Snacks",
     "minuman": "Drinks"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "spice_level": "Spice Level",
+    "empty_cart": "Your cart is looking a little empty",
+    "empty_cart_description": "Find your new favorite and add it to your cart!",
+    "cta_menu_button": "Browse the Menu",
+    "summary_header": "Order Summary",
+    "wa_cta_button": "Order on WhatsApp",
+    "aria_delete_button": "Remove item",
+    "aria_minus_button": "Decrease quantity",
+    "aria_plus_button": "Increase quantity",
+    "loading": "Loading your cart..."
   },
   "error": {
     "title": "Uh-oh, something went wrong in our kitchen!",

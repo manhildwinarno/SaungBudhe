@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Squash as Hamburger } from "hamburger-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLenis } from "lenis/react";
 import NavLink from "@/components/ui/navLink";
 import { Link } from "@/i18n/navigation";
@@ -16,6 +16,7 @@ import ThemeToggle from "@/components/ui/themeToggle";
 import LanguageSwitcher from "../ui/languageSwitcher";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { useCartStore } from "@/store/useCartStore";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -69,6 +70,15 @@ export default function Navbar() {
 
   if (pathname.startsWith("/studio")) return null;
 
+  const items = useCartStore((state) => state.items);
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+
   return (
     <>
       <nav className="sticky top-0 z-10 w-full p-3 bg-orange-100 dark:bg-red-950">
@@ -105,14 +115,19 @@ export default function Navbar() {
               <LanguageSwitcher />
               <ThemeToggle />
               <Link
-                href="/menu"
+                href="/cart"
                 onClick={() => setIsOpen(false)}
                 className={cn(
                   buttonVariants(),
-                  "hidden lg:flex gap-4 bg-red-950 dark:bg-orange-600 text-xs text-white font-semibold p-5 hover:bg-red-900 dark:hover:bg-orange-700",
+                  "hidden lg:flex gap-4 bg-red-950 dark:bg-orange-600 text-xs text-white font-semibold p-5 hover:bg-red-900 dark:hover:bg-orange-700 relative",
                 )}
               >
                 <ShoppingCart /> {t("cta_button")}
+                {mounted && totalItems > 0 && (
+                  <span className="rounded-full h-5 w-5 bg-orange-600 dark:bg-white absolute -top-1.5 -right-1.5 justify-center items-center text-center flex text-white dark:text-orange-600 font-bold">
+                    {totalItems}
+                  </span>
+                )}
               </Link>
 
               <button
@@ -154,7 +169,7 @@ export default function Navbar() {
             })}
 
             <Link
-              href="/menu"
+              href="/cart"
               className={cn(
                 buttonVariants(),
                 "flex gap-4 bg-white dark:bg-orange-600 text-lg text-red-900/75 dark:text-white font-semibold py-6 px-8 rounded-full",

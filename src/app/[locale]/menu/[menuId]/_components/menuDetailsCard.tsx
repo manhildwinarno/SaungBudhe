@@ -7,9 +7,12 @@ import BuyNowButton from "@/components/ui/buyNowButton";
 import Image from "next/image";
 import SpiceOrder from "@/components/ui/spiceOrder";
 import { useState } from "react";
-import { formatRupiah } from "@/lib/utils";
+import { cn, formatRupiah } from "@/lib/utils";
+import CartButton from "@/components/ui/cartButton";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function MenuDetailsCard({
+  id,
   image,
   name,
   category,
@@ -50,11 +53,21 @@ export default function MenuDetailsCard({
         <p className="text-xl font-bold">{formatRupiah(price)}</p>
         <p className="text-lg font-light">{description}</p>
 
-        <BuyNowButton
-          spiceLevel={spiceLevel}
-          itemName={name}
-          className="py-5 rounded-full bg-red-950 hover:bg-red-900 active:bg-red-800 transition-colors duration-300 text-white"
-        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+          <BuyNowButton
+            spiceLevel={spiceLevel}
+            itemName={name}
+            className="py-5 rounded-full bg-red-950 hover:bg-red-900 active:bg-red-800 transition-colors duration-300 text-white"
+          />
+          <CartButton
+            item={{ id, name, price, image, spiceLevel }}
+            className={cn(
+              buttonVariants(),
+              "py-8 rounded-full bg-red-950 hover:bg-red-900 active:bg-red-800 transition-colors duration-300 text-white",
+            )}
+          />
+          {/* cart button */}
+        </div>
       </div>
     </MotionWrapper>
   );

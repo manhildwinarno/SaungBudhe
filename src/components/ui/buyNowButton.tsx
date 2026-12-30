@@ -26,7 +26,7 @@ export default function BuyNowButton({
     <a
       href={whatsappUrl}
       target="_blank"
-      className={cn("inline-flex items-center justify-center", className)}
+      className={cn("inline-flex justify-center", className)}
       rel="noopener noreferrer"
     >
       {t("buy_button")}
