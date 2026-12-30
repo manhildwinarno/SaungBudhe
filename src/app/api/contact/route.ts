@@ -1,6 +1,35 @@
-import { contactSchema, contactFormType } from "@/lib/schemas/contactSchema";
+import { contactSchema } from "@/lib/schemas/contactSchema";
+
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUESTS = 5;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return false;
+  }
+
+  if (entry.count >= MAX_REQUESTS) return true;
+
+  entry.count += 1;
+  return false;
+}
 
 export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+
+  if (isRateLimited(ip)) {
+    return Response.json(
+      { error: "Terlalu banyak permintaan. Coba lagi beberapa menit lagi." },
+      { status: 429 },
+    );
+  }
+
   try {
     const body = await request.json();
     const result = contactSchema.safeParse(body);
