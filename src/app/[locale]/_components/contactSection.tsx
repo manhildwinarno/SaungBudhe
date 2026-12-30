@@ -12,7 +12,7 @@ export default function ContactSection() {
     <section id="contact" className="bg-orange-300/50 dark:bg-red-950">
       <div className="max-w-6xl mx-auto px-4 py-12 sm:py-16 lg:py-20">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 lg:items-stretch">
-          <div className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-auto lg:min-h-80 rounded-2xl overflow-hidden shadow-2xl">
+          <div className="relative w-full aspect-4/3 sm:aspect-video lg:aspect-auto lg:min-h-80 rounded-2xl overflow-hidden shadow-2xl">
             <iframe
               src={EMBED_URL}
               allowFullScreen

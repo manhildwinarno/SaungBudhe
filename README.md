@@ -80,9 +80,9 @@ _Goal: Transform this into a portfolio piece that impresses recruiters_
 - [ ] **Database** — Store menu items in Supabase or PlanetScale instead of a static file
 - [x] **Order System** — Basic cart → checkout → WhatsApp confirmation flow
 - [ ] **PWA (Progressive Web App)** — Make the site installable on phones with offline support
-- [ ] **Input Validation & Security** — Sanitize user inputs, prevent XSS, add rate limiting to API routes — learn how to protect your app
+- [x] **Input Validation & Security** — Sanitize user inputs, prevent XSS, add rate limiting to API routes — learn how to protect your app
 - [ ] **Automated Testing** — Add Playwright or Cypress E2E tests for the critical user flows
-- [ ] **Performance Audit** — Score 90+ on Lighthouse (Performance, Accessibility, Best Practices, SEO)
+- [x] **Performance Audit** — Score 90+ on Lighthouse (Performance, Accessibility, Best Practices, SEO)
 
 ---
 
