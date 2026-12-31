@@ -75,9 +75,9 @@ _Goal: Learn intermediate-to-advanced concepts through real features_
 
 _Goal: Transform this into a portfolio piece that impresses recruiters_
 
-- [ ] **Admin Dashboard** — Build a simple `/admin` page (protected with authentication) where the owner can manage menu items
-- [ ] **Authentication** — Learn NextAuth.js or Clerk for login
-- [ ] **Database** — Store menu items in Supabase or PlanetScale instead of a static file
+- [x] **Admin Dashboard** — Build a simple `/admin` page (protected with authentication) where the owner can manage menu items
+- [x] **Authentication** — Learn NextAuth.js or Clerk for login
+- [x] **Database** — Store menu items in Supabase or PlanetScale instead of a static file
 - [x] **Order System** — Basic cart → checkout → WhatsApp confirmation flow
 - [x] **PWA (Progressive Web App)** — Make the site installable on phones with offline support
 - [x] **Input Validation & Security** — Sanitize user inputs, prevent XSS, add rate limiting to API routes — learn how to protect your app

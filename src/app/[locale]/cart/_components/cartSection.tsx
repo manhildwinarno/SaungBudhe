@@ -5,12 +5,13 @@ import OtherMenusCard from "../../menu/[menuId]/_components/otherMenus";
 import { MenuItemsType } from "@/lib/menuItems";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cn, formatRupiah } from "@/lib/utils";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
+import { sendOrderForm } from "@/lib/api";
 
 const PHONE_NUMBER = "6281319814263";
 const MAX_QTY = 10;
@@ -20,6 +21,13 @@ export default function CartSection({
 }: {
   allMenus: MenuItemsType[];
 }) {
+  const [name, setName] = useState<string>("");
+  const [phoneNumber, setPhoneNumber] = useState<string>("");
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+
   const items = useCartStore((state) => state.items);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
@@ -34,6 +42,13 @@ export default function CartSection({
     (sum, item) => sum + Number(item.price) * item.quantity,
     0,
   );
+
+  const orderItems = items.map((item) => ({
+    menu_name: item.name,
+    price: Number(item.price),
+    quantity: item.quantity,
+    spice_level: item.spiceLevel ? String(item.spiceLevel) : "-",
+  }));
 
   const orderLines = items.map((item, idx) => {
     const spiceText = item.spiceLevel
@@ -53,19 +68,20 @@ export default function CartSection({
 
   const hasItems = mounted && items.length > 0;
 
-  const t = useTranslations("cart");
+  const tCart = useTranslations("cart");
+  const tForm = useTranslations("form");
 
   return (
     <section className="flex flex-col justify-center items-center bg-orange-300/50 dark:bg-red-900 min-h-200 px-4 sm:px-8 md:px-16 lg:px-24 py-10 sm:py-14 gap-6 md:gap-10">
       <h2 className="text-3xl sm:text-4xl font-bold self-start text-red-950 dark:text-white">
-        {t("title")}
+        {tCart("title")}
       </h2>
 
       <MotionWrapper className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 items-start w-full">
         <div className="flex flex-col gap-4 sm:gap-6 p-4 sm:p-6 bg-orange-100 dark:bg-orange-600 rounded-2xl">
           {!mounted ? (
             <div className="py-12 text-center text-red-950/70 dark:text-white/80">
-              {t("loading")}
+              {tCart("loading")}
             </div>
           ) : hasItems ? (
             items.map((item) => (
@@ -89,7 +105,7 @@ export default function CartSection({
                     </p>
                     {item.spiceLevel ? (
                       <p className="text-sm text-red-900/80 dark:text-orange-100 font-medium">
-                        {`${t("spice_level")} ${item.spiceLevel}`}
+                        {`${tCart("spice_level")} ${item.spiceLevel}`}
                       </p>
                     ) : null}
                     <p className="font-bold text-base sm:hidden text-red-950 dark:text-white mt-1">
@@ -105,7 +121,7 @@ export default function CartSection({
                   <div className="flex items-center gap-3 ml-auto sm:ml-0">
                     <button
                       type="button"
-                      aria-label={`${t("aria_delete_button")} ${item.name}`}
+                      aria-label={`${tCart("aria_delete_button")} ${item.name}`}
                       onClick={() => removeItem(item.cartKey)}
                       className="p-2 rounded-full text-red-950 dark:text-white hover:bg-red-950/10 dark:hover:bg-white/20 transition-colors cursor-pointer"
                     >
@@ -115,7 +131,7 @@ export default function CartSection({
                     <div className="flex items-center rounded-full border border-red-950/25 dark:border-white/50 gap-3 py-1 px-2 text-red-950 dark:text-white">
                       <button
                         type="button"
-                        aria-label={t("aria_minus_button")}
+                        aria-label={tCart("aria_minus_button")}
                         disabled={item.quantity <= 1}
                         onClick={() =>
                           updateQuantity(item.cartKey, item.quantity - 1)
@@ -129,7 +145,7 @@ export default function CartSection({
                       </span>
                       <button
                         type="button"
-                        aria-label={t("aria_plus_button")}
+                        aria-label={tCart("aria_plus_button")}
                         disabled={item.quantity >= MAX_QTY}
                         onClick={() =>
                           updateQuantity(item.cartKey, item.quantity + 1)
@@ -148,10 +164,10 @@ export default function CartSection({
               <ShoppingBag className="w-12 h-12 opacity-60" />
               <div className="space-y-1">
                 <p className="font-bold text-lg sm:text-xl">
-                  {t("empty_cart")}
+                  {tCart("empty_cart")}
                 </p>
                 <p className="text-sm sm:text-base opacity-80">
-                  {t("empty_cart_description")}
+                  {tCart("empty_cart_description")}
                 </p>
               </div>
               <Link
@@ -161,35 +177,68 @@ export default function CartSection({
                   "rounded-full bg-red-950 hover:bg-red-900 text-white font-semibold px-6 py-3",
                 )}
               >
-                {t("cta_menu_button")}
+                {tCart("cta_menu_button")}
               </Link>
             </div>
           )}
         </div>
 
         <div className="lg:sticky lg:top-24 rounded-2xl p-6 bg-orange-100 dark:bg-orange-600 flex flex-col gap-5 text-red-950 dark:text-white">
-          <div className="flex flex-col gap-3">
-            <h3 className="font-semibold text-xl">{t("summary_header")}</h3>
+          <div className="flex flex-col gap-5">
+            <h3 className="font-semibold text-xl">{tCart("summary_header")}</h3>
             <div className="flex justify-between items-center text-base">
               <p>Total</p>
               <p className="font-bold text-lg">
                 {hasItems ? formatRupiah(totalPrice) : "-"}
               </p>
             </div>
+            {hasItems ? (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <input
+                  type="text"
+                  className="p-2 rounded-lg bg-orange-200 dark:bg-amber-600 shadow-lg font-medium border focus:outline-none focus:border-2 focus:border-red-950 border-transparent transition-colors duration-300 hover:border-red-950 hover:bg-orange-300/80 dark:hover:bg-amber-700"
+                  placeholder="Mak'e"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+                <input
+                  type="text"
+                  className="p-2 rounded-lg bg-orange-200 dark:bg-amber-600 shadow-lg font-medium border focus:outline-none focus:border-2 focus:border-red-950 border-transparent transition-colors duration-300 hover:border-red-950 hover:bg-orange-300/80 dark:hover:bg-amber-700"
+                  placeholder="0812xxx"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  required
+                />
+
+                {status === "success" && (
+                  <p className="text-center font-semibold text-shadow-black">
+                    {tForm("success")}
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-center font-semibold text-red-950">
+                    {tForm("error")}
+                  </p>
+                )}
+              </form>
+            ) : (
+              <></>
+            )}
           </div>
 
           {hasItems ? (
-            <a
-              href={whatsappUrl}
-              target="_blank"
+            <button
+              type="submit"
+              disabled={status === "loading"}
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants(),
                 "w-full bg-red-950 hover:bg-red-900 active:bg-red-800 transition-colors duration-300 text-white font-semibold text-sm py-5 cursor-pointer border-none rounded-full",
               )}
             >
-              {t("wa_cta_button")}
-            </a>
+              {tCart("wa_cta_button")}
+            </button>
           ) : (
             <button
               type="button"
@@ -199,7 +248,7 @@ export default function CartSection({
                 "w-full bg-red-950/40 text-white font-semibold text-sm py-5 border-none rounded-full cursor-not-allowed",
               )}
             >
-              {t("wa_cta_button")}
+              {tCart("wa_cta_button")}
             </button>
           )}
         </div>
@@ -208,4 +257,24 @@ export default function CartSection({
       <OtherMenusCard currentId="" menus={allMenus} />
     </section>
   );
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus("loading");
+
+    try {
+      await sendOrderForm({
+        customer_name: name,
+        customer_phone: phoneNumber,
+        items: orderItems,
+      });
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      setErrorMessage("");
+      setStatus("success");
+      setName("");
+      setPhoneNumber("");
+    } catch (err) {
+      setStatus("error");
+      if (err instanceof Error) setErrorMessage(err.message);
+    }
+  }
 }

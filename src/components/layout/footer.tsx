@@ -17,7 +17,8 @@ export default function Footer() {
   const tContact = useTranslations("contact");
   const tFooter = useTranslations("footer");
 
-  if (pathname.startsWith("/studio")) return null;
+  if (pathname.startsWith("/studio") || pathname.startsWith("/admin"))
+    return null;
 
   const handleScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,

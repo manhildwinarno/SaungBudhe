@@ -1,4 +1,5 @@
 import { contactSchema } from "@/lib/schemas/contactSchema";
+import { supabase } from "@/lib/supabase";
 
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
@@ -40,7 +41,15 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    console.log("Contact:", result.data);
+    const { error } = await supabase
+      .from("contact_messages")
+      .insert(result.data);
+
+    if (error) {
+      console.error("Supabase error:", error);
+      return Response.json({ error: "Gagal menyimpan pesan" }, { status: 500 });
+    }
+
     return Response.json(
       { success: true, message: "Pesan berhasil dikirim" },
       { status: 201 },

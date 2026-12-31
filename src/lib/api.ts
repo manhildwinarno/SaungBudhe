@@ -1,4 +1,5 @@
 import { contactFormType } from "./schemas/contactSchema";
+import { orderFormType } from "./schemas/orderSchema";
 
 function getBaseUrl() {
   if (typeof window !== "undefined") return "";
@@ -33,6 +34,19 @@ export async function getTestimonials(locale: string = "id") {
 
 export async function sendContactForm(data: contactFormType) {
   const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+
+  const result = await res.json();
+
+  if (!res.ok) throw new Error(result.error || "Failed to send");
+  return result;
+}
+
+export async function sendOrderForm(data: orderFormType) {
+  const res = await fetch("api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
